@@ -2,7 +2,7 @@ package controlegastos.modelo;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
-import java.util.HashMap;
+import controlegastos.excecoes.*;
 
 public class Conta {
 
@@ -11,50 +11,35 @@ public class Conta {
 
     private final int codigo;
     private Titular titular;
-    private HashMap<Integer, Transacao> transacoes;
+    private Extrato extrato;
     private BigDecimal saldo;
 
     public Conta(Titular titular) {
         this.titular = titular;
-        this.transacoes = new HashMap<>();
+        this.extrato = new Extrato();
         this.saldo = BigDecimal.ZERO.setScale(2, RoundingMode.HALF_EVEN);
         this.codigo = contas++;
     }
 
-    private void atualizarSaldo (BigDecimal valor) {
-        this.saldo = this.saldo.add(valor);
-    }
-
-    public void adicionarTransacao (Transacao transacao) {
-        transacao.validarTransacao();
-
-        atualizarSaldo(transacao.getValor());
-        transacoes.put(transacao.getID(), transacao);
-    }
-
-    public void removerTransacao (Transacao transacao) {
-        transacao.validarTransacao();
-
-        atualizarSaldo(transacao.getValor());
-        transacoes.remove(transacao.getID());
-    }
-
     // GETTERS
+    public static int getContas() {
+        return contas;
+    }
     public int getCodigo() {
         return codigo;
     }
     public Titular getTitular() {
         return titular;
     }
-    public BigDecimal getSaldo () {
-        return saldo;
+    public Extrato getExtrato() {
+        return extrato;
     }
-    public HashMap<Integer, Transacao> getTransacoes () {
-        return transacoes;
+    public BigDecimal getSaldo() {
+        return saldo;
     }
 
     // SETTERS
-    public void setTitular(Titular titular) {
+    public void definirTitular(Titular titular) {
         this.titular = titular;
     }
 }
