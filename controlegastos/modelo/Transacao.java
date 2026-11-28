@@ -2,9 +2,11 @@ package controlegastos.modelo;
 
 import controlegastos.excecoes.*;
 
+import javax.swing.*;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.time.LocalDate;
+import java.util.List;
 
 public abstract class Transacao {
 
@@ -18,7 +20,7 @@ public abstract class Transacao {
     private BigDecimal valor;
     private LocalDate data;
 
-    public Transacao (String nome, String descricao, BigDecimal valor, String categoria) {
+    public Transacao (String nome, String descricao, String categoria, BigDecimal valor, TipoDeCategoria tipoDeCategoria) {
         this.ID = IDs++;
         this.nome = Validador.validarNome(nome);
         this.descricao = Validador.validarDescricao(descricao);
@@ -26,6 +28,8 @@ public abstract class Transacao {
         this.valor = Validador.validarValor(valor);
         this.data = LocalDate.now();
     }
+
+    abstract BigDecimal efeitoNoSaldo();
 
     // GETTERS
     public static int getIDs() {
@@ -63,6 +67,37 @@ public abstract class Transacao {
         this.valor = Validador.validarValor(valor);
     }
 
+    enum TipoDeCategoria {
+        RECEITA,
+        DESPESA,
+    }
+
+    enum Categoria {
+
+        Salarios(TipoDeCategoria.RECEITA),
+        Honorarios(TipoDeCategoria.RECEITA),
+        Rendimentos(TipoDeCategoria.RECEITA),
+        Moradia(TipoDeCategoria.DESPESA),
+        Luz(TipoDeCategoria.DESPESA),
+        Agua(TipoDeCategoria.DESPESA),
+        Comunicacoes(TipoDeCategoria.DESPESA),
+        Alimentacao(TipoDeCategoria.DESPESA),
+        Transporte(TipoDeCategoria.DESPESA),
+        Saude(TipoDeCategoria.DESPESA),
+        Educacao(TipoDeCategoria.DESPESA),
+        Lazer(TipoDeCategoria.DESPESA);
+
+        private final TipoDeCategoria tipoDeCategoria;
+
+        Categoria(TipoDeCategoria tipoDeCategoria) {
+            this.tipoDeCategoria = tipoDeCategoria;
+        }
+
+        public TipoDeCategoria getTipoDeCategoria() {
+            return tipoDeCategoria;
+        }
+    }
+
     private static class Validador {
 
         static String validarNome (String nome) {
@@ -94,7 +129,6 @@ public abstract class Transacao {
             if (categoria.isEmpty()) {
                 throw new CategoriaNaoDefinidaException("");
             }
-
             return categoria;
         }
 
