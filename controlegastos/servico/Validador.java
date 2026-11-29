@@ -4,7 +4,8 @@ import controlegastos.excecoes.CategoriaNaoDefinidaException;
 import controlegastos.excecoes.DescricaoInvalidaOuNulaException;
 import controlegastos.excecoes.NomeInvalidoOuNuloException;
 import controlegastos.excecoes.ValorInvalidoException;
-import controlegastos.modelo.Transacao;
+import controlegastos.modelo.Categoria;
+import controlegastos.modelo.TipoDeCategoria;
 
 import java.math.BigDecimal;
 
@@ -33,7 +34,7 @@ public class Validador {
         return descricao;
     }
 
-    public static Transacao.Categoria validarCategoria (Transacao.Categoria categoria, Transacao.TipoDeCategoria tipoDeCategoria) {
+    public static Categoria validarCategoria (Categoria categoria, TipoDeCategoria tipoDeCategoria) {
         if (categoria == null) {
             throw new CategoriaNaoDefinidaException("A categoria da transação não pode ser nula");
         }

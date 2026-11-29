@@ -21,17 +21,6 @@ public class Conta {
         this.codigo = contas++;
     }
 
-    public void registrarReceita (String nome, String descricao, String categoria, BigDecimal valor) {
-        Transacao receita = new Receita(nome, descricao, categoria, valor);
-        adicionarTransacao(receita);
-    }
-
-
-    public void registrarDespesa (String nome, String descricao, String categoria, BigDecimal valor) {
-        Transacao despesa = new Despesa(nome, descricao, categoria, valor);
-        adicionarTransacao(despesa);
-    }
-
     public void adicionarTransacao (Transacao transacao) {
         extrato.adicionar(transacao);
         aplicarValorAoSaldo(transacao.efeitoNoSaldo());

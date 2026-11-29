@@ -23,7 +23,7 @@ public class Extrato {
         return transacao.efeitoNoSaldo();
     }
 
-    private Transacao buscarPorID (int ID) {
+    public Transacao buscarPorID (int ID) {
         for (Transacao transacao : transacoes) {
             if (transacao.getID() == ID) {
                 return transacao;

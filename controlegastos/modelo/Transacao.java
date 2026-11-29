@@ -3,6 +3,7 @@ package controlegastos.modelo;
 import controlegastos.servico.Validador;
 
 import java.math.BigDecimal;
+import java.net.IDN;
 import java.time.LocalDate;
 
 public abstract class Transacao {
@@ -67,36 +68,5 @@ public abstract class Transacao {
     }
     public void alterarValor(BigDecimal valor) {
         this.valor = Validador.validarValor(valor);
-    }
-
-    public enum TipoDeCategoria {
-        RECEITA,
-        DESPESA,
-    }
-
-    public enum Categoria {
-
-        Salarios(TipoDeCategoria.RECEITA),
-        Honorarios(TipoDeCategoria.RECEITA),
-        Rendimentos(TipoDeCategoria.RECEITA),
-        Moradia(TipoDeCategoria.DESPESA),
-        Luz(TipoDeCategoria.DESPESA),
-        Agua(TipoDeCategoria.DESPESA),
-        Comunicacoes(TipoDeCategoria.DESPESA),
-        Alimentacao(TipoDeCategoria.DESPESA),
-        Transporte(TipoDeCategoria.DESPESA),
-        Saude(TipoDeCategoria.DESPESA),
-        Educacao(TipoDeCategoria.DESPESA),
-        Lazer(TipoDeCategoria.DESPESA);
-
-        private final TipoDeCategoria tipoDeCategoria;
-
-        Categoria(TipoDeCategoria tipoDeCategoria) {
-            this.tipoDeCategoria = tipoDeCategoria;
-        }
-
-        public TipoDeCategoria getTipoDeCategoria() {
-            return tipoDeCategoria;
-        }
     }
 }
