@@ -4,13 +4,12 @@ import java.math.BigDecimal;
 
 public class Despesa extends Transacao {
 
-    public Despesa(String nome, String descricao, String categoria, BigDecimal valor) {
+    public Despesa(String nome, String descricao, Categoria categoria, BigDecimal valor) {
         super(nome, descricao, categoria, valor, TipoDeCategoria.DESPESA);
     }
 
     @Override
     BigDecimal efeitoNoSaldo() {
-        String valor = getValor().toPlainString();
-        return new BigDecimal(valor).negate();
+        return getValor().negate();
     }
 }

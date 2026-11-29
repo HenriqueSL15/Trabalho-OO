@@ -38,17 +38,17 @@ public class Conta {
     }
 
     public void aplicarValorAoSaldo (BigDecimal valor) {
-        saldo = saldo.add(valor);
+        saldo = saldo.add(valor).setScale(2, RoundingMode.HALF_EVEN);
     }
 
     public void removerTransacao (Transacao transacao) {
         extrato.remover(transacao.getID());
-        aplicarValorAoSaldo(transacao.efeitoNoSaldo());
+        aplicarValorAoSaldo(transacao.efeitoNoSaldo().negate());
     }
 
     public void removerTransacao (int ID) {
         BigDecimal valorDaTransacao = extrato.remover(ID);
-        aplicarValorAoSaldo(valorDaTransacao);
+        aplicarValorAoSaldo(valorDaTransacao.negate());
     }
 
     public void imprimirExtrato () {
@@ -56,9 +56,6 @@ public class Conta {
     }
 
     // GETTERS
-    public static int getContas() {
-        return contas;
-    }
     public int getCodigo() {
         return codigo;
     }
@@ -70,10 +67,5 @@ public class Conta {
     }
     public BigDecimal getSaldo() {
         return saldo;
-    }
-
-    // SETTERS
-    public void definirTitular(Titular titular) {
-        this.titular = titular;
     }
 }

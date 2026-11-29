@@ -1,6 +1,6 @@
 package controlegastos.excecoes;
 
-public class DescricaoInvalidaOuNulaException extends RuntimeException {
+public final class DescricaoInvalidaOuNulaException extends RuntimeException {
 
     public DescricaoInvalidaOuNulaException (String mensagem) {
         super(mensagem);

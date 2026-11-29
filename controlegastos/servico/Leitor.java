@@ -5,7 +5,6 @@ import java.util.function.Function;
 
 public class Leitor {
 
-
     public static <T> T ler(String message, Scanner s, Function<String, T> conversor) {
         while (true) {
             System.out.println(message);
