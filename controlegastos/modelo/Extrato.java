@@ -4,6 +4,8 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
+import controlegastos.modelo.Transacao.TipoDeCategoria;
+
 public class Extrato {
 
     public List<Transacao> transacoes = new ArrayList<>();
@@ -12,7 +14,7 @@ public class Extrato {
         transacoes.add(transacao);
     }
 
-    public BigDecimal remover (int ID) {
+    public BigDecimal remover(int ID) {
         Transacao transacao = buscarPorID(ID);
 
         if (transacao == null) {
@@ -22,7 +24,7 @@ public class Extrato {
         transacoes.remove(transacao);
         return transacao.efeitoNoSaldo();
     }
-
+    
     private Transacao buscarPorID (int ID) {
         for (Transacao transacao : transacoes) {
             if (transacao.getID() == ID) {

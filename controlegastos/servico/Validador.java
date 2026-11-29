@@ -33,6 +33,14 @@ public class Validador {
         return descricao;
     }
 
+    public static String validarCPF(String cpf){
+        if (!cpf.matches("^\\d{11}$")) {
+            throw new ValorInvalidoException("O CPF deve conter exatamente 11 números, sem pontos ou traços.");
+        }
+
+        return cpf;
+    }
+
     public static Transacao.Categoria validarCategoria (Transacao.Categoria categoria, Transacao.TipoDeCategoria tipoDeCategoria) {
         if (categoria == null) {
             throw new CategoriaNaoDefinidaException("A categoria da transação não pode ser nula");
