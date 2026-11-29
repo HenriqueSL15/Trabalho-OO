@@ -1,19 +1,28 @@
 package controlegastos.app;
 
 import controlegastos.modelo.*;
-
+import controlegastos.servico.Leitor;
+import controlegastos.servico.Validador;
 import java.math.BigDecimal;
 import java.util.HashMap;
+import java.util.Scanner;
+
 
 public class Gerenciador {
 
     private HashMap<Integer, Conta> contas;
+    private Scanner s;
 
-    public Gerenciador(HashMap<Integer, Conta> contas) {
+    public Gerenciador(HashMap<Integer, Conta> contas, Scanner s) {
+        this.s = s;
         this.contas = contas;
     }
 
-    public void criarConta (String nome, String cpf) {
+    public void criarConta() {
+        String cpf = Leitor.ler("Digite o CPF:", s, Validador::validarCPF);
+
+        String nome = Leitor.ler("Digite o nome:", s, Validador::validarNome);
+
         Conta conta = new Conta(new Titular(nome, cpf));
         contas.put(conta.getCodigo(), conta);
     }
@@ -42,9 +51,23 @@ public class Gerenciador {
         };
     }
 
-    public void registrarTransacao (Conta conta, String nome, String descricao, TipoDeCategoria tipoDeCategoria, Categoria categoria, BigDecimal valor) {
+    public void registrarTransacao(Conta conta, String nome, String descricao, TipoDeCategoria tipoDeCategoria,
+            Categoria categoria, BigDecimal valor) {
         Transacao transacao = criarTransacao(nome, descricao, tipoDeCategoria, categoria, valor);
         conta.adicionarTransacao(transacao);
+    }
+
+    public void exibirExtrato() {
+        int id = Leitor.ler("Digite o id da pessoa que quer ver o extrato:", s, Validador::validarOpcao);
+
+        Conta c = buscarPorConta(id);
+
+        if (c == null) {
+            System.out.println("Essa conta não existe!");
+            return;
+        }
+
+        c.imprimirExtrato();
     }
 
 

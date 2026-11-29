@@ -1,26 +1,50 @@
 package controlegastos.servico;
 
+import controlegastos.excecoes.CPFInvalidoException;
 import controlegastos.excecoes.CategoriaNaoDefinidaException;
 import controlegastos.excecoes.DescricaoInvalidaOuNulaException;
 import controlegastos.excecoes.NomeInvalidoOuNuloException;
 import controlegastos.excecoes.ValorInvalidoException;
 import controlegastos.modelo.Categoria;
 import controlegastos.modelo.TipoDeCategoria;
-
 import java.math.BigDecimal;
 
 public class Validador {
 
 
-    public static String validarNome (String nome) {
-        if (nome == null) {
-            throw new NomeInvalidoOuNuloException("O nome de uma transação não pode ser nulo");
+    public static String validarNome(String nome) {
+        if (nome.matches("\\d+")) {
+            throw new NomeInvalidoOuNuloException("O nome não pode ser números!");
         }
+
         if (nome.isEmpty()) {
-            throw new NomeInvalidoOuNuloException("O nome de uma transação não pode ser vazio");
+            throw new NomeInvalidoOuNuloException("O nome não pode ser vazio");
         }
 
         return nome;
+    }
+    
+    public static int validarOpcao(String opcao) {
+
+        if (!opcao.matches("\\d+")) {
+            throw new ValorInvalidoException("Digite um número!");
+        }
+
+        int valor = Integer.parseInt(opcao);
+
+        if (valor <= 0) {
+            throw new ValorInvalidoException("A opção escolhida deve ser maior que 0");
+        }
+
+        return valor;
+
+    }
+
+    public static String validarCPF(String cpf) {
+        if (!cpf.matches("\\d{11}")) {
+            throw new CPFInvalidoException("O CPF deve ser composto por 11 números!");
+        }
+        return cpf;
     }
 
     public static String validarDescricao (String descricao) {

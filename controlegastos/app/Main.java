@@ -2,16 +2,14 @@ package controlegastos.app;
 
 import java.util.Scanner;
 
+import controlegastos.view.MenuPrincipal;
+
 public class Main {
     public static void main(String[] args) {
 
-        Scanner input = new Scanner(System.in);
+        Scanner s = new Scanner(System.in);
 
-        A gC = new A(input);
-
-        gC.criarConta();
-
-
-
+        MenuPrincipal mp = new MenuPrincipal(s);
+        mp.menu();
     }
 }

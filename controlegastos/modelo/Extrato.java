@@ -33,7 +33,7 @@ public class Extrato {
     }
 
     public void imprimir () {
-
+        System.out.println("EXTRATO DAS TRANSAÇÕES DA CONTA");
     }
 
 
