@@ -4,17 +4,17 @@ import controlegastos.app.Gerenciador;
 import controlegastos.servico.Leitor;
 import controlegastos.servico.Menu;
 import controlegastos.servico.Validador;
-import java.util.HashMap;
 import java.util.Scanner;
 
 public class MenuPrincipal implements Menu{
+
     private int opcaoSelecionada;
     private Scanner s;
     private Gerenciador g;
 
     public MenuPrincipal(Scanner s) {
         this.s = s;
-        this.g = new Gerenciador(new HashMap<>(), s);
+        this.g = new Gerenciador();
     }
     
     @Override 
@@ -32,28 +32,36 @@ public class MenuPrincipal implements Menu{
         do{
             opcaoSelecionada = Leitor.ler(null, s, Validador::validarOpcao);
             switch(this.opcaoSelecionada) {
-				case 1:
-                    this.g.criarConta();
-					imprimir();
-					break;
-					
-				case 2:
-					// Transações, menuTransações/gerenciadorTransações
-					imprimir();
-					break;
-					
-				case 3:
-                    this.g.exibirExtrato();
+				case 1 -> {
+                    String cpf = Leitor.ler("Digite o CPF: ", s, Validador::validarCPF);
+                    String nome = Leitor.ler("Digite o nome ", s, Validador::validarNome);
+                    g.criarConta(cpf, nome);
+                    System.out.println("Conta criada com sucesso!");
                     imprimir();
-					break;
-			
-				case 4:
-					break;
-					
-				default:
-					System.out.println("Digite uma opção válida!");
-					break;
+                }
+				case 2 -> {
+                    // Transações, menuTransações/gerenciadorTransações
+                    imprimir();
+                    break;
+                }
+				case 3 -> {
+                    ExibirExtrato();
+                    imprimir();
+                }
+				case 4 -> System.out.println("Saindo...");
+				default -> System.out.println("Digite uma opção válida!");
+
 			}
         } while (opcaoSelecionada != 4);
+    }
+
+    private void ExibirExtrato() {
+        g.listarContas();
+        int idConta = Leitor.ler("Digite o ID da conta", s, Validador::validarOpcao);
+        try {
+            g.exibirExtrato(idConta);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
     }
 }

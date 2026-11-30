@@ -2,7 +2,10 @@ package controlegastos.modelo;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.util.Objects;
+
 import controlegastos.excecoes.*;
+import controlegastos.servico.Validador;
 
 public class Conta {
 
@@ -15,36 +18,56 @@ public class Conta {
     private BigDecimal saldo;
 
     public Conta(Titular titular) {
-        this.titular = titular;
+        this.titular = Validador.validarTitular(titular);
         this.extrato = new Extrato();
         this.saldo = BigDecimal.ZERO.setScale(2, RoundingMode.HALF_EVEN);
         this.codigo = contas++;
     }
 
+    private BigDecimal formatarValor (BigDecimal valor) {
+        return valor.setScale(2, RoundingMode.HALF_EVEN);
+    }
+    private void aplicarValorAoSaldo (BigDecimal valor) {
+        this.saldo = formatarValor(this.saldo.add(valor));
+    }
+
     public void adicionarTransacao (Transacao transacao) {
+        Objects.requireNonNull(transacao, "O argumento é uma referência nula!");
+
+        BigDecimal novoSaldo = formatarValor(this.saldo.add(transacao.efeitoNoSaldo()));
+        if (novoSaldo.compareTo(BigDecimal.ZERO) < 0) {
+            throw new SaldoInsuficienteException("Saldo insuficiente para registrar esta transação.");
+        }
+
         extrato.adicionar(transacao);
         aplicarValorAoSaldo(transacao.efeitoNoSaldo());
     }
 
-    public void aplicarValorAoSaldo (BigDecimal valor) {
-        saldo = saldo.add(valor).setScale(2, RoundingMode.HALF_EVEN);
-    }
-
     public void removerTransacao (Transacao transacao) {
-        extrato.remover(transacao.getID());
-        aplicarValorAoSaldo(transacao.efeitoNoSaldo().negate());
+        Objects.requireNonNull(transacao, "O argumento é uma referência nula!");
+
+        BigDecimal novoSaldo = formatarValor(this.saldo.add(transacao.efeitoNoSaldo()).negate());
+        if (novoSaldo.compareTo(BigDecimal.ZERO) < 0) {
+            throw new SaldoInsuficienteException("A remoção dessa transação deixaria o saldo negativo");
+        }
+        extrato.remover(transacao);
+        aplicarValorAoSaldo(novoSaldo);
     }
 
-    public void removerTransacao (int ID) {
-        BigDecimal valorDaTransacao = extrato.remover(ID);
-        aplicarValorAoSaldo(valorDaTransacao.negate());
+    public void removerTransacao (int id) {
+        Transacao transacao = extrato.buscarPorID(id);
+        if (transacao == null) {
+            throw new IllegalArgumentException("Transação com ID " + id + " não encontrada nessa conta");
+        }
+        removerTransacao(transacao);
     }
 
+    public Transacao buscarTransacaoPorID (int id) {
+        return extrato.buscarPorID(id);
+    }
     public void imprimirExtrato () {
         extrato.imprimir();
     }
-
-    // GETTERS
     public int getCodigo() {
         return codigo;
     }
