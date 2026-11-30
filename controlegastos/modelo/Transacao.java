@@ -3,7 +3,6 @@ package controlegastos.modelo;
 import controlegastos.servico.Validador;
 
 import java.math.BigDecimal;
-import java.net.IDN;
 import java.time.LocalDate;
 
 public abstract class Transacao {
@@ -14,27 +13,23 @@ public abstract class Transacao {
     private final int ID;
     private String nome;
     private String descricao;
+    private TipoDeCategoria tipoDeCategoria;
     private Categoria categoria;
     private BigDecimal valor;
     private LocalDate data;
-    private TipoDeCategoria tipoDeCategoria;
 
-    public Transacao (String nome, String descricao, Categoria categoria, BigDecimal valor, TipoDeCategoria tipoDeCategoria) {
+    public Transacao (String nome, String descricao, TipoDeCategoria tipoDeCategoria, Categoria categoria, BigDecimal valor) {
         this.ID = IDs++;
         this.nome = Validador.validarNome(nome);
         this.descricao = Validador.validarDescricao(descricao);
+        this.tipoDeCategoria = tipoDeCategoria;
         this.categoria = Validador.validarCategoria(categoria, tipoDeCategoria);
         this.valor = Validador.validarValor(valor);
-        this.tipoDeCategoria = tipoDeCategoria;
         this.data = LocalDate.now();
     }
 
-    abstract BigDecimal efeitoNoSaldo();
+    public abstract BigDecimal efeitoNoSaldo();
 
-    // GETTERS
-    public static int getIDs() {
-        return IDs;
-    }
     public int getID() {
         return ID;
     }
@@ -44,6 +39,9 @@ public abstract class Transacao {
     public String getDescricao() {
         return descricao;
     }
+    public TipoDeCategoria getTipoDeCategoria() {
+        return tipoDeCategoria;
+    }
     public Categoria getCategoria() {
         return categoria;
     }
@@ -52,9 +50,6 @@ public abstract class Transacao {
     }
     public LocalDate getData() {
         return data;
-    }
-    public TipoDeCategoria getTipoDeCategoria() {
-        return tipoDeCategoria;
     }
 
     public void alterarNome(String nome) {

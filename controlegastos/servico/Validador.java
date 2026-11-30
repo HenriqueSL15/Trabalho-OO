@@ -7,10 +7,11 @@ import controlegastos.excecoes.NomeInvalidoOuNuloException;
 import controlegastos.excecoes.ValorInvalidoException;
 import controlegastos.modelo.Categoria;
 import controlegastos.modelo.TipoDeCategoria;
+import controlegastos.modelo.Titular;
+
 import java.math.BigDecimal;
 
 public class Validador {
-
 
     public static String validarNome(String nome) {
         if (nome.matches("\\d+")) {
@@ -78,5 +79,13 @@ public class Validador {
         }
 
         return valor;
+    }
+
+    public static Titular validarTitular (Titular titular) {
+        if (titular == null) {
+            throw new NullPointerException("Referência nula para um titular!");
+        }
+
+        return titular;
     }
 }

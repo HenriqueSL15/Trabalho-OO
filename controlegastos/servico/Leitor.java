@@ -7,7 +7,7 @@ public class Leitor {
 
     public static <T> T ler(String message, Scanner s, Function<String, T> conversor) {
         while (true) {
-            if(message != null) System.out.println(message);
+            if(message != null) System.out.print(message);
             String entrada = s.nextLine().trim();
             try {
                 return conversor.apply(entrada);
