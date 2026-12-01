@@ -168,9 +168,10 @@ public class MenuTransacoes implements Menu{
                     }
 
                     t.alterarValor(valor);
-                    
+                    c.editarTransacao(novoSaldo.subtract(c.getSaldo()));
                 }
             }
+            System.out.println("Transação alterada com sucesso!\n");
 
         } catch (Exception e) {
             System.out.println(e.getMessage());
@@ -192,6 +193,7 @@ public class MenuTransacoes implements Menu{
 
             c.removerTransacao(t);
             g.removerTransacao(t);
+            System.out.println("Transação removida com sucesso!\n");
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }

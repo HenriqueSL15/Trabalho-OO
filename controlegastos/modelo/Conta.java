@@ -1,11 +1,10 @@
 package controlegastos.modelo;
 
+import controlegastos.excecoes.*;
+import controlegastos.servico.Validador;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.util.Objects;
-
-import controlegastos.excecoes.*;
-import controlegastos.servico.Validador;
 
 public class Conta {
 
@@ -31,7 +30,7 @@ public class Conta {
         this.saldo = formatarValor(this.saldo.add(valor));
     }
 
-    public void adicionarTransacao (Transacao transacao) {
+    public void adicionarTransacao(Transacao transacao) {
         Objects.requireNonNull(transacao, "O argumento é uma referência nula!");
 
         BigDecimal novoSaldo = formatarValor(this.saldo.add(transacao.efeitoNoSaldo()));
@@ -41,6 +40,15 @@ public class Conta {
 
         extrato.adicionar(transacao);
         aplicarValorAoSaldo(transacao.efeitoNoSaldo());
+    }
+    
+    public void editarTransacao(BigDecimal valor) {
+        BigDecimal novoSaldo = formatarValor(this.saldo.add(valor));
+        if (novoSaldo.compareTo(BigDecimal.ZERO) < 0) {
+            throw new SaldoInsuficienteException("Saldo insuficiente para registrar esta transação.");
+        }
+
+        aplicarValorAoSaldo(valor);
     }
 
     public void removerTransacao (Transacao transacao) {

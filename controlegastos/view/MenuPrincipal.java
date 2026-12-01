@@ -34,7 +34,7 @@ public class MenuPrincipal implements Menu{
             switch(this.opcaoSelecionada) {
 				case 1 -> {
                     String cpf = Leitor.ler("Digite o CPF: ", s, Validador::validarCPF);
-                    String nome = Leitor.ler("Digite o nome ", s, Validador::validarNome);
+                    String nome = Leitor.ler("Digite o nome: ", s, Validador::validarNome);
                     g.criarConta(cpf, nome);
                     System.out.println("Conta criada com sucesso!");
                     imprimir();
