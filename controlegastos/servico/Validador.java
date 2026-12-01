@@ -8,7 +8,6 @@ import controlegastos.excecoes.ValorInvalidoException;
 import controlegastos.modelo.Categoria;
 import controlegastos.modelo.TipoDeCategoria;
 import controlegastos.modelo.Titular;
-
 import java.math.BigDecimal;
 
 public class Validador {
@@ -59,6 +58,25 @@ public class Validador {
         return descricao;
     }
 
+    public static Categoria validarCategoria(String IDCategoria) {
+        if (IDCategoria == null) {
+            throw new CategoriaNaoDefinidaException("A categoria da transação não pode ser nula");
+        }
+
+        if (!IDCategoria.matches("\\d+")) {
+            throw new ValorInvalidoException("Digite um número!");
+        }
+
+        int num = Integer.parseInt(IDCategoria);
+        if (num < 1 || num > 12) {
+            throw new CategoriaNaoDefinidaException("Digite um número de 1 a 12");
+        }
+
+        return Categoria.buscarPorId(num);
+    }
+
+    
+    
     public static Categoria validarCategoria (Categoria categoria, TipoDeCategoria tipoDeCategoria) {
         if (categoria == null) {
             throw new CategoriaNaoDefinidaException("A categoria da transação não pode ser nula");
@@ -74,6 +92,20 @@ public class Validador {
         if (valor == null) {
             throw new NullPointerException("O valor de uma transação deve ser não nulo");
         }
+        if (valor.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new ValorInvalidoException("O valor da transação deve ser um número maior do que zero");
+        }
+
+        return valor;
+    }
+
+    public static BigDecimal validarValor(String v) {
+        if (v == null) {
+            throw new NullPointerException("O valor de uma transação deve ser não nulo");
+        }
+
+        BigDecimal valor = new BigDecimal(v.trim());
+        
         if (valor.compareTo(BigDecimal.ZERO) <= 0) {
             throw new ValorInvalidoException("O valor da transação deve ser um número maior do que zero");
         }

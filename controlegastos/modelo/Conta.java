@@ -46,12 +46,12 @@ public class Conta {
     public void removerTransacao (Transacao transacao) {
         Objects.requireNonNull(transacao, "O argumento é uma referência nula!");
 
-        BigDecimal novoSaldo = formatarValor(this.saldo.add(transacao.efeitoNoSaldo()).negate());
+        BigDecimal novoSaldo = formatarValor(this.saldo.add(transacao.efeitoNoSaldo().negate()));
         if (novoSaldo.compareTo(BigDecimal.ZERO) < 0) {
             throw new SaldoInsuficienteException("A remoção dessa transação deixaria o saldo negativo");
         }
         extrato.remover(transacao);
-        aplicarValorAoSaldo(novoSaldo);
+        this.saldo = novoSaldo;
     }
 
     public void removerTransacao (int id) {
@@ -66,7 +66,7 @@ public class Conta {
         return extrato.buscarPorID(id);
     }
     public void imprimirExtrato () {
-        extrato.imprimir();
+        extrato.imprimir(this);
     }
     public int getCodigo() {
         return codigo;

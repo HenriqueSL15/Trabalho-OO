@@ -39,7 +39,13 @@ public class Extrato {
         return null;
     }
 
-    public void imprimir () {
-        System.out.println("EXTRATO DAS TRANSAÇÕES DA CONTA");
+    public void imprimir (Conta c) {
+        System.out.println("============ EXTRATO - " + c.getTitular().getNome() + "==================");
+        System.out.println("ID - TIPO - NOME - CATEGORIA - VALOR");
+        for (Transacao t : transacoes) {
+            System.out.println(t.getID() + " " + t.getTipoDeCategoria() + " " + t.getNome() + " " + t.getDescricao()
+                    + " " + t.getCategoria() + " " + t.getValor());
+        }
+        System.out.println("SALDO FINAL: "+ c.getSaldo());
     }
 }

@@ -19,7 +19,7 @@ public class MenuPrincipal implements Menu{
     
     @Override 
     public void imprimir() {
-        System.out.println("O que deseja fazer?\r\n"
+        System.out.println("\nO que deseja fazer?\r\n"
                 + "1 - Criar uma conta/titular\r\n"
                 + "2 - Transação (criar, editar, remover)\r\n"
                 + "3 - Imprimir extrato de uma conta\r\n"
@@ -41,6 +41,8 @@ public class MenuPrincipal implements Menu{
                 }
 				case 2 -> {
                     // Transações, menuTransações/gerenciadorTransações
+                    MenuTransacoes mt = new MenuTransacoes(g, s);
+                    mt.menu();
                     imprimir();
                     break;
                 }
@@ -57,7 +59,7 @@ public class MenuPrincipal implements Menu{
 
     private void ExibirExtrato() {
         g.listarContas();
-        int idConta = Leitor.ler("Digite o ID da conta", s, Validador::validarOpcao);
+        int idConta = Leitor.ler("Digite o ID da conta: ", s, Validador::validarOpcao);
         try {
             g.exibirExtrato(idConta);
         } catch (IllegalArgumentException e) {

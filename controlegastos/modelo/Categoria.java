@@ -25,7 +25,17 @@ public enum Categoria {
         public TipoDeCategoria getTipoDeCategoria() {
             return tipoDeCategoria;
         }
+
         public int getID() {
             return ID;
+        }
+
+        public static Categoria buscarPorId(int id) {
+            for (Categoria c : Categoria.values()) {
+                if (c.getID() == id) {
+                    return c;
+                }
+            }
+            throw new IllegalArgumentException("Nenhuma categoria encontrada com o ID: " + id);
         }
 }

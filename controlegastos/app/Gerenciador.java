@@ -2,15 +2,19 @@ package controlegastos.app;
 
 import controlegastos.modelo.*;
 import java.math.BigDecimal;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Objects;
 
 public class Gerenciador {
 
     private final HashMap<Integer, Conta> contas;
+    private final List<Transacao> transacoes;
 
     public Gerenciador() {
         this.contas = new HashMap<>();
+        this.transacoes = new ArrayList<>();
     }
 
     public void criarConta(String cpf, String nome) {
@@ -22,11 +26,21 @@ public class Gerenciador {
         return contas.get(ID);
     }
 
-    public Transacao buscarTransacaoPorID (int idTransacao) {
+    public Transacao buscarTransacaoPorID(int idTransacao) {
         for (Conta conta : contas.values()) {
             Transacao transacao = conta.buscarTransacaoPorID(idTransacao);
             if (transacao != null) {
                 return transacao;
+            }
+        }
+        return null;
+    }
+    
+    public Conta buscarContaPorTransacao(Transacao t) {
+        for (Conta conta : contas.values()) {
+            Transacao transacao = conta.buscarTransacaoPorID(t.getID());
+            if (transacao != null) {
+                return conta;
             }
         }
         return null;
@@ -42,10 +56,28 @@ public class Gerenciador {
         };
     }
 
-    public void registrarTransacao(Conta conta, String nome, String descricao, TipoDeCategoria tipoDeCategoria, Categoria categoria, BigDecimal valor) {
+    public void registrarTransacao(Conta conta, String nome, String descricao, TipoDeCategoria tipoDeCategoria,
+            Categoria categoria, BigDecimal valor) {
         Objects.requireNonNull(conta, "A referência para conta é nula!");
         Transacao transacao = criarTransacao(nome, descricao, tipoDeCategoria, categoria, valor);
         conta.adicionarTransacao(transacao);
+        transacoes.add(transacao);
+    }
+
+    public void removerTransacao(Transacao t) {
+        this.transacoes.remove(t);
+    }
+    
+    public void editarNomeTransacao(Transacao t, String novoNome) {
+        t.alterarNome(novoNome);
+    }
+
+    public void editarDescricaoTransacao(Transacao t, String novaDescricao) {
+        t.alterarDescricao(novaDescricao);
+    }
+    
+    public void editarCategoriaTransacao(Transacao t, Categoria c) {
+        t.alterarCategoria(c);
     }
 
     public void exibirExtrato(int idConta) {
@@ -57,10 +89,31 @@ public class Gerenciador {
         conta.imprimirExtrato();
     }
 
-    public void listarContas () {
-        System.out.println("==================== CONTAS ==================== ");
+    public void listarContas() {
+        System.out.println("\n================ CONTAS =================");
         for (Conta conta : contas.values()) {
             System.out.println("ID: " + conta.getCodigo() + " - Titular: " + conta.getTitular().getNome());
+        }
+    }
+
+    public void listarCategorias() {
+        System.out.println("\n============ CATEGORIAS ===========");
+        for (Categoria cat : Categoria.values()) {
+            System.out.println(cat.getID() + " - " + cat);
+        }
+    }
+
+    public void listarCategorias(TipoDeCategoria tipo) {
+        System.out.println("\n============ CATEGORIAS ===========");
+        for (Categoria cat : Categoria.values()) {
+            if(cat.getTipoDeCategoria() == tipo) System.out.println(cat.getID() + " - " + cat);
+        }
+    }
+    
+    public void listarTransacoes() {
+        System.out.println("\n============ TRANSAÇÕES ===========");
+        for (Transacao t : transacoes) {
+            System.out.println(t.getID() + " " + t.getTipoDeCategoria() + " " + t.getNome() + " " + t.getDescricao() + " " + t.getCategoria() + " " + t.getValor());
         }
     }
 }
