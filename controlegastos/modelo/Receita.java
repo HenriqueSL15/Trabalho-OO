@@ -8,6 +8,7 @@ public class Receita extends Transacao {
         super(nome, descricao, TipoDeCategoria.RECEITA, categoria, valor);
     }
 
+    // Polimorfismo de sobrescrita
     @Override
     public BigDecimal efeitoNoSaldo() {
         return getValor();

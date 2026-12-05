@@ -18,14 +18,14 @@ public abstract class Transacao {
     private BigDecimal valor;
     private LocalDate data;
 
-    public Transacao (String nome, String descricao, TipoDeCategoria tipoDeCategoria, Categoria categoria, BigDecimal valor) {
-        this.ID = IDs++;
+    protected Transacao (String nome, String descricao, TipoDeCategoria tipoDeCategoria, Categoria categoria, BigDecimal valor) {
         this.nome = Validador.validarNome(nome);
         this.descricao = Validador.validarDescricao(descricao);
         this.tipoDeCategoria = tipoDeCategoria;
         this.categoria = Validador.validarCategoria(categoria, tipoDeCategoria);
         this.valor = Validador.validarValor(valor);
         this.data = LocalDate.now();
+        this.ID = IDs++;
     }
 
     public abstract BigDecimal efeitoNoSaldo();

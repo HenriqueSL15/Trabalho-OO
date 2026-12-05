@@ -2,16 +2,14 @@ package controlegastos.view;
 
 import controlegastos.app.Gerenciador;
 import controlegastos.excecoes.CategoriaNaoDefinidaException;
-import controlegastos.excecoes.SaldoInsuficienteException;
+import controlegastos.excecoes.ControleGastosException;
 import controlegastos.modelo.Categoria;
 import controlegastos.modelo.Conta;
-import controlegastos.modelo.TipoDeCategoria;
 import controlegastos.modelo.Transacao;
 import controlegastos.servico.Leitor;
 import controlegastos.servico.Menu;
 import controlegastos.servico.Validador;
 import java.math.BigDecimal;
-import java.util.List;
 import java.util.Scanner;
 
 public class MenuTransacoes implements Menu{
@@ -19,7 +17,6 @@ public class MenuTransacoes implements Menu{
     private int opcaoSelecionada;
     private Scanner s;
     private Gerenciador g;
-    private List<Transacao> transacoes;
 
     public MenuTransacoes(Gerenciador g, Scanner s){
 
@@ -28,6 +25,7 @@ public class MenuTransacoes implements Menu{
 
     }
 
+    // Polimorfismo de sobrescrita
     @Override 
     public void imprimir(){
 
@@ -41,9 +39,9 @@ public class MenuTransacoes implements Menu{
 
     }
 
+    // Polimorfismo de sobrescrita
     @Override 
     public void menu() {
-
         do {
             imprimir();
 
@@ -108,8 +106,10 @@ public class MenuTransacoes implements Menu{
             g.registrarTransacao(c, nome, descricao, categoria.getTipoDeCategoria(), categoria, valor);
             System.out.println("Transação criada com sucesso!");
 
-        } catch (Exception e) {
+        } catch(ControleGastosException | IllegalArgumentException e){
             System.out.println(e.getMessage());
+        }catch (Exception e) {
+            System.out.println("Erro inesperado :" + e.getMessage());
         }
     }
 
@@ -153,28 +153,16 @@ public class MenuTransacoes implements Menu{
                 }
                 case 4 -> {
                     BigDecimal valor = Leitor.ler("Digite o novo valor:", s, Validador::validarValor);
-
                     Conta c = g.buscarContaPorTransacao(t);
-                    BigDecimal novoSaldo;
-
-                    if (t.getTipoDeCategoria() == TipoDeCategoria.DESPESA) {
-                        novoSaldo = c.getSaldo().add(t.getValor().subtract(valor));
-                    } else {
-                        novoSaldo = c.getSaldo().subtract(t.getValor()).add(valor);
-                    }
-
-                    if (novoSaldo.signum() < 0) {
-                        throw new SaldoInsuficienteException("Essa alteração deixará o saldo negativo: R$" + novoSaldo);
-                    }
-
-                    t.alterarValor(valor);
-                    c.editarTransacao(novoSaldo.subtract(c.getSaldo()));
+                    c.atualizarValorTransacao(t, valor);
                 }
             }
             System.out.println("Transação alterada com sucesso!\n");
 
-        } catch (Exception e) {
+        } catch(ControleGastosException | IllegalArgumentException e){
             System.out.println(e.getMessage());
+        }catch (Exception e) {
+            System.out.println("Erro inesperado :" + e.getMessage());
         }
     }
 
@@ -194,8 +182,10 @@ public class MenuTransacoes implements Menu{
             c.removerTransacao(t);
             g.removerTransacao(t);
             System.out.println("Transação removida com sucesso!\n");
-        } catch (Exception e) {
+        } catch(ControleGastosException | IllegalArgumentException e){
             System.out.println(e.getMessage());
+        }catch (Exception e) {
+            System.out.println("Erro inesperado :" + e.getMessage());
         }
     }
 

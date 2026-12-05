@@ -8,6 +8,7 @@ public class Despesa extends Transacao {
         super(nome, descricao, TipoDeCategoria.DESPESA, categoria, valor);
     }
 
+    // Polimorfismo de sobrescrita
     @Override
     public BigDecimal efeitoNoSaldo() {
         return getValor().negate();

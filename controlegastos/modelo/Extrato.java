@@ -7,22 +7,25 @@ import java.util.function.IntSupplier;
 
 public class Extrato {
 
-    public List<Transacao> transacoes = new ArrayList<>();
+    // Polimorfismo por inclusão
+    private List<Transacao> transacoes = new ArrayList<>();
 
-    public void adicionar (Transacao transacao) {
-        if (transacoes == null) {
+    void adicionar (Transacao transacao) {
+        if (transacao == null) {
             throw new NullPointerException("O argumento é uma referência nula!");
         }
         transacoes.add(transacao);
     }
 
-    public BigDecimal remover (int ID) {
+    // Polimorfismo de sobrecarga
+    BigDecimal remover (int ID) {
         Transacao transacao = buscarPorID(ID);
         remover(transacao);
         return transacao.efeitoNoSaldo();
     }
 
-    public BigDecimal remover (Transacao transacao) {
+    // Polimorfismo de sobrecarga
+    BigDecimal remover (Transacao transacao) {
         if (transacao == null) {
             throw new NullPointerException("O argumento é uma referência nula!");
         }
@@ -41,47 +44,46 @@ public class Extrato {
     }
 
     public int maiorID() {
-        int maior = -1;
+        int maior = 1;
         for (Transacao t : transacoes) {
             if (String.valueOf(t.getID()).length() > maior)
                 maior = String.valueOf(t.getID()).length();
         }
-
         return maior;
     }
 
     public int maiorNome() {
-        int maior = -1;
+        int maior = 1;
         for (Transacao t : transacoes) {
             if (t.getNome().length() > maior)
                 maior = t.getNome().length();
         }
-
         return maior;
     }
 
     public int maiorCategoria() {
-        int maior = -1;
+        int maior = 1;
         for (Transacao t : transacoes) {
             if (t.getCategoria().toString().length() > maior)
                 maior = t.getCategoria().toString().length();
         }
-
         return maior;
     }
 
     public int maiorValor() {
-        int maior = -1;
+        int maior = 1;
         for (Transacao t : transacoes) {
             if (t.efeitoNoSaldo().toPlainString().length() > maior)
                 maior = t.efeitoNoSaldo().toPlainString().length();
         }
-
         return maior;
     }
 
-    public void exibirEspaco(IntSupplier f, int inicial) {
-        for (int i = inicial; i < f.getAsInt() + 4; i++) {
+    public void exibirEspaco(IntSupplier f, double inicial) {
+        double limite = f.getAsInt() + 4;
+
+        if(inicial >= limite) limite = inicial + 1; 
+        for (double i = inicial; i < limite; i++) {
             System.out.print(" ");
         }
     }
@@ -89,19 +91,29 @@ public class Extrato {
     public void exibirLinha(String[] strings) {
         //Exibir ID
         System.out.print(strings[0]);
+
+        // Coerção implícita (mando int onde recebo double)
         exibirEspaco(this::maiorID, strings[0].length());
 
-        //Exibir Categoria
+        //Exibir Tipo da Categoria
         System.out.print(strings[1]);
-        exibirEspaco(this::maiorCategoria, strings[1].length());
+        exibirEspaco(() -> 7, strings[1].length());
+
+        //Exibir Categoria
+        System.out.print(strings[2]);
+        exibirEspaco(this::maiorCategoria, strings[2].length());
 
         //Exibir Nome
-        System.out.print(strings[2]);
-        exibirEspaco(this::maiorNome, strings[2].length());
+        System.out.print(strings[3]);
+        exibirEspaco(this::maiorNome, strings[3].length());
 
         //Exibir Valor
-        exibirEspaco(this::maiorValor, strings[3].length());
-        System.out.print(strings[3]);
+        exibirEspaco(this::maiorValor, strings[4].length());
+        if (strings[4].contains("-")){
+            System.out.print("-"+"R$"+strings[4].replace("-", ""));
+        }else{
+            System.out.print(strings[4]);
+        }
 
         System.out.println();
     }
@@ -109,12 +121,12 @@ public class Extrato {
     public void imprimir (Conta c) {
         System.out.println("================== EXTRATO - " + c.getTitular().getNome() + " ==================");
 
-        exibirLinha(new String[]{"ID", "CATEGORIA", "NOME", "VALOR"});
+        exibirLinha(new String[]{"ID", "TIPO", "CATEGORIA", "NOME", "VALOR"});
         
 
         for (Transacao t : transacoes) {
-            exibirLinha(new String[] { String.valueOf(t.getID()), t.getCategoria().toString(), t.getNome(),
-                   "R$" +  t.efeitoNoSaldo().toPlainString() });
+            exibirLinha(new String[] { String.valueOf(t.getID()),t.getTipoDeCategoria().toString() ,t.getCategoria().toString(), t.getNome(),
+                   t.efeitoNoSaldo().toPlainString() });
         }
         
         System.out.println("---------------------------------------");

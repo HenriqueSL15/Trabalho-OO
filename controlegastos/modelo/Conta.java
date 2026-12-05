@@ -42,15 +42,26 @@ public class Conta {
         aplicarValorAoSaldo(transacao.efeitoNoSaldo());
     }
     
-    public void editarTransacao(BigDecimal valor) {
-        BigDecimal novoSaldo = formatarValor(this.saldo.add(valor));
-        if (novoSaldo.compareTo(BigDecimal.ZERO) < 0) {
-            throw new SaldoInsuficienteException("Saldo insuficiente para registrar esta transação.");
+
+    public void atualizarValorTransacao(Transacao t, BigDecimal v){
+        BigDecimal novoSaldo;
+        Validador.validarValor(v);
+
+        if (t.getTipoDeCategoria() == TipoDeCategoria.DESPESA) {
+            novoSaldo = getSaldo().add(t.getValor().subtract(v));
+        } else {
+            novoSaldo = getSaldo().subtract(t.getValor()).add(v);
         }
 
-        aplicarValorAoSaldo(valor);
+        if (novoSaldo.signum() < 0) {
+            throw new SaldoInsuficienteException("Essa alteração deixará o saldo negativo: R$" + novoSaldo);
+        }
+
+        t.alterarValor(v);
+        this.saldo = formatarValor(novoSaldo);
     }
 
+    // Polimorfismo de sobrecarga
     public void removerTransacao (Transacao transacao) {
         Objects.requireNonNull(transacao, "O argumento é uma referência nula!");
 
@@ -62,6 +73,7 @@ public class Conta {
         this.saldo = novoSaldo;
     }
 
+    // Polimorfismo de sobrecarga
     public void removerTransacao (int id) {
         Transacao transacao = extrato.buscarPorID(id);
         if (transacao == null) {

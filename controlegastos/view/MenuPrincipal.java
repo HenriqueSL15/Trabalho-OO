@@ -1,6 +1,7 @@
 package controlegastos.view;
 
 import controlegastos.app.Gerenciador;
+import controlegastos.excecoes.ControleGastosException;
 import controlegastos.servico.Leitor;
 import controlegastos.servico.Menu;
 import controlegastos.servico.Validador;
@@ -17,6 +18,7 @@ public class MenuPrincipal implements Menu{
         this.g = new Gerenciador();
     }
     
+    // Polimorfismo de sobrescrita
     @Override 
     public void imprimir() {
         System.out.println("\nO que deseja fazer?\r\n"
@@ -26,6 +28,7 @@ public class MenuPrincipal implements Menu{
                 + "4 - Sair");
     }
     
+    // Polimorfismo de sobrescrita
     @Override 
     public void menu() {
         imprimir();
@@ -40,8 +43,8 @@ public class MenuPrincipal implements Menu{
                     imprimir();
                 }
 				case 2 -> {
-                    // Transações, menuTransações/gerenciadorTransações
-                    MenuTransacoes mt = new MenuTransacoes(g, s);
+                    // Polimorfismo por inclusão
+                    Menu mt = new MenuTransacoes(g, s);
                     mt.menu();
                     imprimir();
                     break;
@@ -62,8 +65,10 @@ public class MenuPrincipal implements Menu{
         int idConta = Leitor.ler("Digite o ID da conta: ", s, Validador::validarOpcao);
         try {
             g.exibirExtrato(idConta);
-        } catch (IllegalArgumentException e) {
+        } catch (ControleGastosException | IllegalArgumentException e) {
             System.out.println(e.getMessage());
+        } catch (Exception e){
+            System.out.println("Erro inesperado: "+e.getMessage());
         }
     }
 }

@@ -123,47 +123,46 @@ public class Gerenciador {
     }
     
     public int maiorID() {
-        int maior = -1;
+        int maior = 1;
         for (Transacao t : transacoes) {
             if (String.valueOf(t.getID()).length() > maior)
                 maior = String.valueOf(t.getID()).length();
         }
-
         return maior;
     }
 
     public int maiorNome() {
-        int maior = -1;
+        int maior = 1;
         for (Transacao t : transacoes) {
             if (t.getNome().length() > maior)
                 maior = t.getNome().length();
         }
-
         return maior;
     }
 
     public int maiorCategoria() {
-        int maior = -1;
+        int maior = 1;
         for (Transacao t : transacoes) {
             if (t.getCategoria().toString().length() > maior)
                 maior = t.getCategoria().toString().length();
         }
-
         return maior;
     }
 
     public int maiorValor() {
-        int maior = -1;
+        int maior = 1;
         for (Transacao t : transacoes) {
             if (t.efeitoNoSaldo().toPlainString().length() > maior)
                 maior = t.efeitoNoSaldo().toPlainString().length();
         }
-
         return maior;
     }
 
     public void exibirEspaco(IntSupplier f, int inicial) {
-        for (int i = inicial; i < f.getAsInt() + 4; i++) {
+        int limite = f.getAsInt() + 4;
+
+        if(inicial >= limite) limite = inicial + 1; 
+        for (int i = inicial; i < limite; i++) {
             System.out.print(" ");
         }
     }
@@ -183,7 +182,11 @@ public class Gerenciador {
 
         //Exibir Valor
         exibirEspaco(this::maiorValor, strings[3].length());
-        System.out.print(strings[3]);
+        if (strings[3].contains("-")){
+            System.out.print("-"+"R$"+strings[3].replace("-", "").replace(".",","));
+        }else{
+            System.out.print(strings[3].replace(".",","));
+        }
 
         System.out.println();
     }

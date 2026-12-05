@@ -1,25 +1,30 @@
 package controlegastos.modelo;
 
 public enum Categoria {
-        Salarios(TipoDeCategoria.RECEITA, 1),
-        Honorarios(TipoDeCategoria.RECEITA, 2),
-        Rendimentos(TipoDeCategoria.RECEITA, 3),
-        Moradia(TipoDeCategoria.DESPESA, 4),
-        Luz(TipoDeCategoria.DESPESA, 5),
-        Agua(TipoDeCategoria.DESPESA, 6),
-        Comunicacoes(TipoDeCategoria.DESPESA, 7),
-        Alimentacao(TipoDeCategoria.DESPESA, 8),
-        Transporte(TipoDeCategoria.DESPESA, 9),
-        Saude(TipoDeCategoria.DESPESA, 10),
-        Educacao(TipoDeCategoria.DESPESA, 11),
-        Lazer(TipoDeCategoria.DESPESA, 12);
+        SALARIOS(TipoDeCategoria.RECEITA, 1, "Salários"),
+        HONORARIOS(TipoDeCategoria.RECEITA, 2, "Honorários"),
+        RENDIMENTOS(TipoDeCategoria.RECEITA, 3, "Rendimentos"),
+        OUTRAS_RECEITAS(TipoDeCategoria.RECEITA, 4, "Outras receitas"),
+
+        MORADIA(TipoDeCategoria.DESPESA, 5, "Moradia"),
+        LUZ(TipoDeCategoria.DESPESA, 6, "Luz"),
+        AGUA(TipoDeCategoria.DESPESA, 7, "Água"),
+        COMUNICACOES(TipoDeCategoria.DESPESA, 8, "Comunicações"),
+        ALIMENTACAO(TipoDeCategoria.DESPESA, 9, "Alimentação"),
+        TRANSPORTE(TipoDeCategoria.DESPESA, 10, "Transporte"),
+        SAUDE(TipoDeCategoria.DESPESA, 11, "Saúde"),
+        EDUCACAO(TipoDeCategoria.DESPESA, 12, "Educação"),
+        LAZER(TipoDeCategoria.DESPESA, 13, "Lazer"),
+        OUTRAS_DESPESAS(TipoDeCategoria.DESPESA, 14, "Outras despesas");
 
         private final TipoDeCategoria tipoDeCategoria;
         private final int ID;
+        private final String desc;
 
-        Categoria(TipoDeCategoria tipoDeCategoria, int id) {
+        Categoria(TipoDeCategoria tipoDeCategoria, int id, String desc) {
             this.tipoDeCategoria = tipoDeCategoria;
             this.ID = id;
+            this.desc = desc;
         }
 
         public TipoDeCategoria getTipoDeCategoria() {
@@ -28,6 +33,12 @@ public enum Categoria {
 
         public int getID() {
             return ID;
+        }
+
+        // Polimorfismo de sobrescrita
+        @Override 
+        public String toString(){
+            return desc;
         }
 
         public static Categoria buscarPorId(int id) {

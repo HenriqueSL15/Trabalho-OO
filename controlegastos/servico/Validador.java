@@ -13,12 +13,12 @@ import java.math.BigDecimal;
 public class Validador {
 
     public static String validarNome(String nome) {
-        if (nome.matches("\\d+")) {
-            throw new NomeInvalidoOuNuloException("O nome não pode ser números!");
+        if(nome == null || nome.isBlank()){
+            throw new NomeInvalidoOuNuloException("O nome não pode ser nulo/vazio!");
         }
 
-        if (nome.isEmpty()) {
-            throw new NomeInvalidoOuNuloException("O nome não pode ser vazio");
+        if (nome.matches("\\d+")) {
+            throw new NomeInvalidoOuNuloException("O nome não pode ser números!");
         }
 
         return nome;
@@ -48,11 +48,8 @@ public class Validador {
     }
 
     public static String validarDescricao (String descricao) {
-        if (descricao == null) {
-            throw new NullPointerException("A descricação de uma transação não pode ser nula");
-        }
-        if (descricao.isEmpty()) {
-            throw new DescricaoInvalidaOuNulaException("A descricação de uma transação não pode ser vazia");
+        if (descricao == null || descricao.isBlank()) {
+            throw new DescricaoInvalidaOuNulaException("A descrição de uma transação não pode ser nula/vazia");
         }
 
         return descricao;
@@ -68,8 +65,8 @@ public class Validador {
         }
 
         int num = Integer.parseInt(IDCategoria);
-        if (num < 1 || num > 12) {
-            throw new CategoriaNaoDefinidaException("Digite um número de 1 a 12");
+        if (num < 1 || num > Categoria.values().length) {
+            throw new CategoriaNaoDefinidaException("Digite um número de 1 a "+Categoria.values().length);
         }
 
         return Categoria.buscarPorId(num);
@@ -104,10 +101,19 @@ public class Validador {
             throw new NullPointerException("O valor de uma transação deve ser não nulo");
         }
 
-        BigDecimal valor = new BigDecimal(v.trim());
-        
-        if (valor.compareTo(BigDecimal.ZERO) <= 0) {
-            throw new ValorInvalidoException("O valor da transação deve ser um número maior do que zero");
+        BigDecimal valor;
+        try {
+            valor = new BigDecimal(v.trim().replace(',', '.'));
+            if (valor.compareTo(BigDecimal.ZERO) <= 0) {
+                throw new ValorInvalidoException("O valor da transação deve ser um número maior do que zero");
+            }
+
+        } catch (NumberFormatException e) {
+            throw new ValorInvalidoException("Digite valores númericos!");
+        }
+
+        if (valor.compareTo(BigDecimal.ZERO) <= 0){
+            throw new ValorInvalidoException("Digite valores maiores que 0!");
         }
 
         return valor;
