@@ -1,8 +1,8 @@
 package controlegastos.excecoes;
 
-public final class ValorInvalidoException extends RuntimeException {
+public final class ValorInvalidoException extends ControleGastosException {
 
-    public ValorInvalidoException() {
-        super("O valor da transação é negativo.");
+    public ValorInvalidoException(String mensagem) {
+        super(mensagem);
     }
 }

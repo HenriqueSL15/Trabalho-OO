@@ -1,18 +1,16 @@
 package controlegastos.modelo;
 
-import java.util.List;
+import java.math.BigDecimal;
 
 public class Receita extends Transacao {
 
-    private static final List<String> categorias = List.of("Salários", "Honorários", "Rendimentos");
-
-    public Receita(String nome, String descricao, String valor, String categoria) {
-        super(nome, descricao, valor, categoria);
+    public Receita(String nome, String descricao, Categoria categoria, BigDecimal valor) {
+        super(nome, descricao, TipoDeCategoria.RECEITA, categoria, valor);
     }
 
+    // Polimorfismo de sobrescrita
     @Override
-    public boolean planoDeContas(String categoria) {
-        return categorias.contains(categoria);
+    public BigDecimal efeitoNoSaldo() {
+        return getValor();
     }
-
 }

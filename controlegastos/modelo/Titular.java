@@ -3,7 +3,7 @@ package controlegastos.modelo;
 public class Titular {
 
     // Contador Global dos IDs dos Titulares
-    private static int IDs = 0;
+    private static int IDs = 1;
 
     private final int ID;
     private String nome;
