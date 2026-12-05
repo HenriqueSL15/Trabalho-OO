@@ -112,10 +112,6 @@ public class Validador {
             throw new ValorInvalidoException("Digite valores númericos!");
         }
 
-        if (valor.compareTo(BigDecimal.ZERO) <= 0){
-            throw new ValorInvalidoException("Digite valores maiores que 0!");
-        }
-
         return valor;
     }
 

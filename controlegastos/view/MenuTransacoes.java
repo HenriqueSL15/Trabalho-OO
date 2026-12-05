@@ -156,6 +156,10 @@ public class MenuTransacoes implements Menu{
                     Conta c = g.buscarContaPorTransacao(t);
                     c.atualizarValorTransacao(t, valor);
                 }
+
+                default -> {
+                    throw new IllegalArgumentException("Digite uma opção válida!");
+                }
             }
             System.out.println("Transação alterada com sucesso!\n");
 
