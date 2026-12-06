@@ -50,7 +50,7 @@ public class MenuPrincipal implements Menu{
                     break;
                 }
 				case 3 -> {
-                    ExibirExtrato();
+                    exibirExtrato();
                     imprimir();
                 }
 				case 4 -> System.out.println("Saindo...");
@@ -60,7 +60,7 @@ public class MenuPrincipal implements Menu{
         } while (opcaoSelecionada != 4);
     }
 
-    private void ExibirExtrato() {
+    private void exibirExtrato() {
         g.listarContas();
         int idConta = Leitor.ler("Digite o ID da conta: ", s, Validador::validarOpcao);
         try {
