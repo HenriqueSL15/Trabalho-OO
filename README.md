@@ -22,8 +22,56 @@ Aplicação pessoal para controle financeiro
 --------------------------------------------------------------------------------
 [Diagrama UML](relatorio_oo/Diagrama_UML_trabalho_final_OO.png)
 
+## Como executar o projeto (Windows)
 
+### 1. Baixe e extraia o projeto
+1. No GitHub, clique no botão verde **Code** e depois em **Download ZIP**.
+2. Extraia o arquivo `.zip` em uma pasta de sua preferência.
 
+### 2. Abra o Prompt de Comando (CMD) na pasta raiz
+1. Entre na pasta extraída (onde está visível a pasta `controlegastos`).
+2. Clique na barra de endereço do Explorador de Arquivos, digite `cmd` e pressione **Enter**.
+
+### 3. Verifique se o Java (JDK) está instalado
+Execute o comando abaixo no CMD:
+
+```cmd
+javac -version
+```
+
+* Se aparecer uma versão (ex.: `javac 21.0.x`), pule para o **passo 5**.
+* Se aparecer um erro informando que `javac` não é reconhecido, siga para o **passo 4**.
+
+### 4. Instale o Java 21 (caso não tenha)
+Execute o comando abaixo para instalar o OpenJDK 21 via `winget`:
+
+```cmd
+winget install Microsoft.OpenJDK.21
+```
+
+1. Aguarde a conclusão da instalação.
+2. **Feche o CMD** e abra-o novamente na pasta raiz do projeto (como no passo 2) para atualizar as variáveis de ambiente.
+3. Confirme a instalação executando novamente:
+
+```cmd
+javac -version
+```
+
+### 5. Compile todo o projeto
+Na pasta raiz, execute o comando abaixo para compilar todos os pacotes:
+
+```cmd
+javac -encoding UTF-8 -d bin controlegastos\app\*.java controlegastos\excecoes\*.java controlegastos\modelo\*.java controlegastos\servico\*.java controlegastos\view\*.java
+```
+
+### 6. Execute o programa
+Após compilar sem erros, inicie a aplicação com:
+
+```cmd
+java -cp bin controlegastos.app.Main
+```
+
+--------------------------------------------------------------------------------
 ### Enunciado do Trabalho Prático 
 
 ### 1. Contexto
