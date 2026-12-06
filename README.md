@@ -20,7 +20,8 @@ Aplicação pessoal para controle financeiro
 
 
 --------------------------------------------------------------------------------
-[Diagrama UML](relatorio_oo/Diagrama_UML_trabalho_final_OO.png)
+- [Diagrama UML](relatorio_oo/Diagrama_UML_trabalho_final_OO.png)
+- [Relatório](relatorio_oo/Relatorio_Final_OO.pdf)
 
 ## Como executar o projeto (Windows)
 
