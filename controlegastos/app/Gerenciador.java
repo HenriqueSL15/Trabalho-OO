@@ -6,7 +6,6 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Objects;
-import java.util.function.IntSupplier;
 
 public class Gerenciador {
 
@@ -113,81 +112,17 @@ public class Gerenciador {
     }
     
     public void listarTransacoes() {
-        System.out.println("\n============ TRANSAÇÕES ===========");
-        exibirLinha(new String[]{"ID", "CATEGORIA", "NOME", "VALOR"});
+        try{
+            System.out.println("\n============ TRANSAÇÕES ===========");
+            Extrato.exibirLinha(new String[]{"ID","TIPO", "CATEGORIA", "NOME", "VALOR"}, this.transacoes);
 
-        for (Transacao t : transacoes) {
-            exibirLinha(new String[] { String.valueOf(t.getID()), t.getCategoria().toString(), t.getNome(),
-                    "R$" + t.efeitoNoSaldo().toPlainString() });
+            for (Transacao t : transacoes) {
+                Extrato.exibirLinha(new String[] { String.valueOf(t.getID()),t.getTipoDeCategoria().toString() ,t.getCategoria().toString(), t.getNome(),
+                    t.efeitoNoSaldo().toPlainString().replace(".", ",") }, this.transacoes);
+            }
+        }catch(Exception e){
+            System.out.println(e.getMessage());
         }
-    }
-    
-    public int maiorID() {
-        int maior = 1;
-        for (Transacao t : transacoes) {
-            if (String.valueOf(t.getID()).length() > maior)
-                maior = String.valueOf(t.getID()).length();
-        }
-        return maior;
-    }
-
-    public int maiorNome() {
-        int maior = 1;
-        for (Transacao t : transacoes) {
-            if (t.getNome().length() > maior)
-                maior = t.getNome().length();
-        }
-        return maior;
-    }
-
-    public int maiorCategoria() {
-        int maior = 1;
-        for (Transacao t : transacoes) {
-            if (t.getCategoria().toString().length() > maior)
-                maior = t.getCategoria().toString().length();
-        }
-        return maior;
-    }
-
-    public int maiorValor() {
-        int maior = 1;
-        for (Transacao t : transacoes) {
-            if (t.efeitoNoSaldo().toPlainString().length() > maior)
-                maior = t.efeitoNoSaldo().toPlainString().length();
-        }
-        return maior;
-    }
-
-    public void exibirEspaco(IntSupplier f, int inicial) {
-        int limite = f.getAsInt() + 4;
-
-        if(inicial >= limite) limite = inicial + 1; 
-        for (int i = inicial; i < limite; i++) {
-            System.out.print(" ");
-        }
-    }
-    
-    public void exibirLinha(String[] strings) {
-        //Exibir ID
-        System.out.print(strings[0]);
-        exibirEspaco(this::maiorID, strings[0].length());
-
-        //Exibir Categoria
-        System.out.print(strings[1]);
-        exibirEspaco(this::maiorCategoria, strings[1].length());
-
-        //Exibir Nome
-        System.out.print(strings[2]);
-        exibirEspaco(this::maiorNome, strings[2].length());
-
-        //Exibir Valor
-        exibirEspaco(this::maiorValor, strings[3].length());
-        if (strings[3].contains("-")){
-            System.out.print("-"+"R$"+strings[3].replace("-", "").replace(".",","));
-        }else{
-            System.out.print(strings[3].replace(".",","));
-        }
-
-        System.out.println();
+        
     }
 }

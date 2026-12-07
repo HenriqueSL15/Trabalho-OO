@@ -43,7 +43,7 @@ public class Extrato {
         return null;
     }
 
-    public int maiorID() {
+    public static int maiorID(List<Transacao> transacoes) {
         int maior = 1;
         for (Transacao t : transacoes) {
             if (String.valueOf(t.getID()).length() > maior)
@@ -52,7 +52,7 @@ public class Extrato {
         return maior;
     }
 
-    public int maiorNome() {
+    public static int maiorNome(List<Transacao> transacoes) {
         int maior = 1;
         for (Transacao t : transacoes) {
             if (t.getNome().length() > maior)
@@ -61,7 +61,7 @@ public class Extrato {
         return maior;
     }
 
-    public int maiorCategoria() {
+    public static int maiorCategoria(List<Transacao> transacoes) {
         int maior = 1;
         for (Transacao t : transacoes) {
             if (t.getCategoria().toString().length() > maior)
@@ -70,7 +70,7 @@ public class Extrato {
         return maior;
     }
 
-    public int maiorValor() {
+    public static int maiorValor(List<Transacao> transacoes) {
         int maior = 1;
         for (Transacao t : transacoes) {
             if (t.efeitoNoSaldo().toPlainString().length() > maior)
@@ -79,7 +79,7 @@ public class Extrato {
         return maior;
     }
 
-    public void exibirEspaco(IntSupplier f, double inicial) {
+    public static void exibirEspaco(IntSupplier f, double inicial) {
         double limite = f.getAsInt() + 4;
 
         if(inicial >= limite) limite = inicial + 1; 
@@ -88,12 +88,12 @@ public class Extrato {
         }
     }
     
-    public void exibirLinha(String[] strings) {
+    public static void exibirLinha(String[] strings, List<Transacao> transacoes) {
         //Exibir ID
         System.out.print(strings[0]);
 
         // Coerção implícita (mando int onde recebo double)
-        exibirEspaco(this::maiorID, strings[0].length());
+        exibirEspaco(() -> Extrato.maiorID(transacoes), strings[0].length());
 
         //Exibir Tipo da Categoria
         System.out.print(strings[1]);
@@ -101,16 +101,20 @@ public class Extrato {
 
         //Exibir Categoria
         System.out.print(strings[2]);
-        exibirEspaco(this::maiorCategoria, strings[2].length());
+        exibirEspaco(() -> Extrato.maiorCategoria(transacoes), strings[2].length());
 
         //Exibir Nome
         System.out.print(strings[3]);
-        exibirEspaco(this::maiorNome, strings[3].length());
+        exibirEspaco(() -> Extrato.maiorNome(transacoes), strings[3].length());
 
         //Exibir Valor
-        exibirEspaco(this::maiorValor, strings[4].length());
-        if (strings[4].contains("-")){
-            System.out.print("-"+"R$"+strings[4].replace("-", ""));
+        exibirEspaco(() -> Extrato.maiorValor(transacoes), strings[4].length());
+        if(strings[4].compareTo("VALOR") != 0){
+            if (strings[4].contains("-")){
+                System.out.print("-"+"R$"+strings[4].replace("-", ""));
+            }else{
+                System.out.print("R$"+strings[4]);
+            }
         }else{
             System.out.print(strings[4]);
         }
@@ -120,13 +124,12 @@ public class Extrato {
 
     public void imprimir (Conta c) {
         System.out.println("================== EXTRATO - " + c.getTitular().getNome() + " ==================");
-
-        exibirLinha(new String[]{"ID", "TIPO", "CATEGORIA", "NOME", "VALOR"});
+        Extrato.exibirLinha(new String[]{"ID", "TIPO", "CATEGORIA", "NOME", "VALOR"}, this.transacoes);
         
 
         for (Transacao t : transacoes) {
-            exibirLinha(new String[] { String.valueOf(t.getID()),t.getTipoDeCategoria().toString() ,t.getCategoria().toString(), t.getNome(),
-                   t.efeitoNoSaldo().toPlainString() });
+            Extrato.exibirLinha(new String[] { String.valueOf(t.getID()),t.getTipoDeCategoria().toString() ,t.getCategoria().toString(), t.getNome(),
+                   t.efeitoNoSaldo().toPlainString().replace(".", ",") }, this.transacoes);
         }
         
         System.out.println("---------------------------------------");
