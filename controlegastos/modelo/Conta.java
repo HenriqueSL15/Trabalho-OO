@@ -54,7 +54,7 @@ public class Conta {
         }
 
         if (novoSaldo.signum() < 0) {
-            throw new SaldoInsuficienteException("Essa alteração deixará o saldo negativo: R$" + novoSaldo);
+            throw new SaldoInsuficienteException("Essa alteração deixará o saldo negativo: -R$" + novoSaldo.toPlainString().replace("-", ""));
         }
 
         t.alterarValor(v);
