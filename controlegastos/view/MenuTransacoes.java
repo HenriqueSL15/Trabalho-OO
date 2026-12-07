@@ -127,7 +127,7 @@ public class MenuTransacoes implements Menu{
             }
 
             int edicaoOpcao = Leitor.ler(
-                    "O que deseja alterar?\n1 - Nome\n2 - Descrição\n3 - Categoria\n4 - Valor", s,
+                    "O que deseja alterar?\n1 - Nome\n2 - Descrição\n3 - Categoria\n4 - Valor\n", s,
                     Validador::validarOpcao);
 
             switch (edicaoOpcao) {
