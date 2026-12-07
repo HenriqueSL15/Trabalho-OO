@@ -125,4 +125,13 @@ public class Gerenciador {
         }
         
     }
+
+    public Titular buscarTitular(String cpf){
+        for(Conta c : this.contas.values()){
+            if(c.getTitular().getCpf().equals(cpf)){
+                return c.getTitular();
+            }
+        }
+        return null;
+    }
 }

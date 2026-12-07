@@ -1,7 +1,9 @@
 package controlegastos.view;
 
 import controlegastos.app.Gerenciador;
+import controlegastos.excecoes.CPFInvalidoException;
 import controlegastos.excecoes.ControleGastosException;
+import controlegastos.modelo.Titular;
 import controlegastos.servico.Leitor;
 import controlegastos.servico.Menu;
 import controlegastos.servico.Validador;
@@ -36,11 +38,24 @@ public class MenuPrincipal implements Menu{
             opcaoSelecionada = Leitor.ler(null, s, Validador::validarOpcao);
             switch(this.opcaoSelecionada) {
 				case 1 -> {
-                    String cpf = Leitor.ler("Digite o CPF: ", s, Validador::validarCPF);
-                    String nome = Leitor.ler("Digite o nome: ", s, Validador::validarNome);
-                    g.criarConta(cpf, nome);
-                    System.out.println("Conta criada com sucesso!");
+                    try{
+                        String cpf = Leitor.ler("Digite o CPF: ", s, Validador::validarCPF);
+                        Titular t = g.buscarTitular(cpf);
+
+                        if(t != null){
+                            throw new CPFInvalidoException("Já existe uma conta com esse cpf!");
+                        }
+
+                        String nome = Leitor.ler("Digite o nome: ", s, Validador::validarNome);
+                        g.criarConta(cpf, nome);
+                        System.out.println("Conta criada com sucesso!");
+                    }catch(ControleGastosException e){
+                        System.out.println(e.getMessage());
+                    }catch(Exception e){
+                        System.out.println("Erro inesperado: " + e.getMessage());
+                    }
                     imprimir();
+                    
                 }
 				case 2 -> {
                     // Polimorfismo por inclusão
